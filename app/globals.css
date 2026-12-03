@@ -1,6 +1,6 @@
 :root{
   --bg:#f4f1ec; --paper:#ebe6de; --ink:#1c1b19; --mute:#7c776f; --line:#d6d0c6; --accent:#b4472c;
-  --sans:"Inter Tight",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:var(--font-sans),system-ui,sans-serif; --mono:var(--font-mono),ui-monospace,monospace; --serif:var(--font-serif),Georgia,serif;
   --gut:clamp(16px,2.4vw,36px); --col:calc((100vw - var(--gut)*2 - 11*var(--gap))/12); --gap:clamp(12px,1.6vw,24px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
