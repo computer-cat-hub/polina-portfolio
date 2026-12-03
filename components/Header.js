@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { person, nav } from '@/content/site';
+import Clock from './Clock';
 
 export default function Header() {
   const path = usePathname() || '/';
@@ -9,12 +10,13 @@ export default function Header() {
     <header className="site-header">
       <div className="grid">
         <Link href="/" className="h-name">{person.name}</Link>
-        <nav className="h-nav">
+        <span className="h-role mute">Графический дизайн<br />для интерьера и архитектуры</span>
+        <nav className="h-nav" aria-label="Разделы">
           {nav.map(([href, label]) => (
             <Link key={href} href={href} className={path.startsWith(href.replace(/\/$/, '')) ? 'on' : ''}>{label}</Link>
           ))}
         </nav>
-        <a className="h-mail mute" href={`mailto:${person.email}`}>{person.email}</a>
+        <span className="h-time mute"><Clock /></span>
       </div>
     </header>
   );

@@ -1,14 +1,17 @@
 'use client';
-import { useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import ProjectCard from './ProjectCard';
+import ProjectIndex from './ProjectIndex';
 import { projects, categories } from '@/content/projects';
 
-const pad = (n) => String(n).padStart(2, '0');
-
+// Все работы: фильтр по типу и вид «сетка / индекс». Выбор вида запоминается в браузере.
 export default function WorksView() {
   const [cat, setCat] = useState('Все');
   const [view, setView] = useState('grid');
+  useEffect(() => {
+    try { const v = localStorage.getItem('works-view'); if (v === 'grid' || v === 'list') setView(v); } catch { /* приватный режим */ }
+  }, []);
+  const pick = (v) => { setView(v); try { localStorage.setItem('works-view', v); } catch { /* приватный режим */ } };
   const list = projects.filter((p) => cat === 'Все' || p.cat === cat);
   const count = (c) => (c === 'Все' ? projects.length : projects.filter((p) => p.cat === c).length);
 
@@ -17,37 +20,24 @@ export default function WorksView() {
       <div className="grid toolbar">
         <div className="filters">
           {['Все', ...categories].map((c) => (
-            <button key={c} type="button" className={c === cat ? 'on' : ''} onClick={() => setCat(c)}>
+            <button key={c} type="button" className={c === cat ? 'on' : ''} onClick={() => setCat(c)} aria-pressed={c === cat}>
               {c}<sup>{count(c)}</sup>
             </button>
           ))}
         </div>
         <div className="views">
-          {[['grid', 'Сетка'], ['list', 'Список']].map(([v, l]) => (
-            <button key={v} type="button" className={v === view ? 'on' : ''} onClick={() => setView(v)}>{l}</button>
+          {[['grid', 'Сетка'], ['list', 'Индекс']].map(([v, l]) => (
+            <button key={v} type="button" className={v === view ? 'on' : ''} onClick={() => pick(v)} aria-pressed={v === view}>{l}</button>
           ))}
         </div>
       </div>
 
       {view === 'grid' ? (
-        <div className="grid cards">
-          {list.map((p) => <ProjectCard key={p.slug} p={p} n={projects.indexOf(p) + 1} />)}
+        <div className="grid cards" key={cat}>
+          {list.map((p) => <ProjectCard key={p.slug} p={p} className="span4" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw" />)}
         </div>
       ) : (
-        <ol className="rows">
-          <li className="grid row head mute"><span className="c1">№</span><span className="c2">Проект</span><span className="c3">Тип</span><span className="c4">Клиент</span><span className="c5">Год</span></li>
-          {list.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/works/${p.slug}/`} className="grid row">
-                <span className="c1 mute">{pad(projects.indexOf(p) + 1)}</span>
-                <span className="c2">{p.title}</span>
-                <span className="c3 mute">{p.cat}</span>
-                <span className="c4 mute">{p.client}</span>
-                <span className="c5">{p.year}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <ProjectIndex list={list} />
       )}
     </>
   );
