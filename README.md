@@ -1,39 +1,44 @@
 # Полина Ишукова — портфолио
 
-Одностраничный сайт-портфолио графического дизайнера для архитектуры и интерьеров. Чистый HTML/CSS без сборки.
+Сайт-портфолио графического дизайнера для архитектуры и интерьеров. Next.js (статический экспорт), хостинг — GitHub Pages.
+
+**Сайт:** https://computer-cat-hub.github.io/polina-portfolio/
 
 ## Структура
 
 ```
-index.html            страница: шапка, работы, услуги, о себе, контакты
-assets/css/style.css  стили (сетка 12 колонок, палитра в :root)
-assets/js/main.js     появление блоков при прокрутке
-assets/img/           картинки — сейчас ЗАГЛУШКИ
-tools/                служебные скрипты
-_private/             настоящие картинки и исходники (не в git)
+content/site.js        ВЕСЬ КОНТЕНТ: проекты, услуги, опыт, контакты — правится здесь
+components/Sections.js разделы страницы (шапка, работы, услуги, о себе, контакты)
+components/Img.js      картинка с учётом адреса /polina-portfolio
+components/Reveal.js   появление блоков при прокрутке
+app/layout.js          шрифты (Inter Tight, IBM Plex Mono, Cormorant Garamond), метаданные
+app/page.js            порядок разделов
+app/globals.css        стили: сетка 12 колонок, палитра в :root
+public/img/            картинки — сейчас ЗАГЛУШКИ
+tools/                 служебные скрипты
+_private/              настоящие картинки и исходники (не в git)
+.github/workflows/     сборка и деплой на Pages при каждом push в main
+```
+
+## Работа локально
+
+```powershell
+$env:NODE_OPTIONS = '--use-system-ca'   # корпоративная сеть, иначе npm не скачает пакеты
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # статический сайт в папке out/
 ```
 
 ## Заглушки → настоящие картинки
 
-Имена файлов заглушек совпадают с настоящими в `_private/img`. Заменить все:
+Имена файлов совпадают с настоящими в `_private/img`:
 
 ```powershell
-Copy-Item _private\img\*.jpg assets\img\ -Force
+Copy-Item _private\img\*.jpg public\img\ -Force
 ```
 
 Пересоздать заглушки: `powershell -File tools\placeholders-local.ps1`.
 
-## Просмотр
+## Деплой
 
-Открыть `index.html` в браузере.
-
-## Публикация (GitHub Pages)
-
-Pages на бесплатном аккаунте работает только для публичного репозитория:
-
-```powershell
-gh repo edit computer-cat-hub/polina-portfolio --visibility public --accept-visibility-change-consequences
-gh api -X POST repos/computer-cat-hub/polina-portfolio/pages -f "source[branch]=main" -f "source[path]=/"
-```
-
-Адрес: https://computer-cat-hub.github.io/polina-portfolio/
+Автоматически: `git push` в `main` → GitHub Actions собирает `out/` и публикует на Pages (1–2 минуты).

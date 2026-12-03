@@ -17,7 +17,7 @@ foreach ($f in Get-ChildItem "$root\_private\img" -Filter *.jpg | Sort-Object Na
   $sz = $g.MeasureString($txt, $font); $x = ($w - $sz.Width) / 2; $y = ($h - $sz.Height) / 2
   $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#f4f1ec'))), $x - 18, $y - 12, $sz.Width + 36, $sz.Height + 24)
   $g.DrawString($txt, $font, (New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#1c1b19'))), $x, $y)
-  $b.Save("$root\assets\img\$($f.BaseName).jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
+  $b.Save("$root\public\img\$($f.BaseName).jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg)
   $g.Dispose(); $b.Dispose(); $k++
 }
 "готово: $k"
